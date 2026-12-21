@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mayban AI Follow-up Generator</title>
+<style>
+body{font-family:system-ui,Arial,sans-serif;max-width:720px;margin:40px auto;padding:0 16px;line-height:1.5;color:#17202a}
+label{display:block;margin-top:16px;font-weight:600}
+input,textarea,select{width:100%;box-sizing:border-box;padding:10px;margin-top:6px;border:1px solid #bbb;border-radius:8px;font:inherit}
+button{margin-top:20px;padding:11px 18px;border:0;border-radius:8px;background:#0969da;color:#fff;font:inherit;cursor:pointer}
+#output{white-space:pre-wrap;background:#f6f8fa;border:1px solid #ddd;border-radius:8px;padding:16px;margin-top:20px;min-height:90px}
+.small{color:#57606a}
+</style>
+</head>
+<body>
+<h1>Mayban AI Follow-up Generator</h1>
+<p>A small experiment by <strong>Mayban Technology</strong>. It drafts a polite business follow-up from lead context, entirely in your browser. No API key is needed and nothing is sent anywhere.</p>
+<label for="name">Lead name</label>
+<input id="name" placeholder="e.g. Ahmed">
+<label for="business">Business</label>
+<input id="business" placeholder="e.g. Ahmed Traders">
+<label for="context">Last message / context</label>
+<textarea id="context" rows="4" placeholder="e.g. We sent a quote for a new website last week."></textarea>
+<label for="tone">Tone</label>
+<select id="tone">
+<option value="polite">Polite</option>
+<option value="friendly">Friendly</option>
+<option value="formal">Formal</option>
+<option value="short">Short</option>
+</select>
+<button id="generate" type="button">Generate follow-up</button>
+<button id="copy" type="button">Copy message</button>
+<div id="output" aria-live="polite">Your draft will appear here.</div>
+<p class="small">This is an experiment, not a product for sale. Please review any draft before sending it.</p>
+<p class="small">Mayban Technology builds web, mobile, AI, and game software. <a href="https://mayban.dpdns.org">mayban.dpdns.org</a> · <a href="mailto:maybantechnology@gmail.com">maybantechnology@gmail.com</a></p>
+<script>
+function value(id){return document.getElementById(id).value.trim();}
+document.getElementById('generate').addEventListener('click',function(){
+  var name=value('name')||'there';
+  var business=value('business');
+  var context=value('context');
+  var tone=value('tone');
+  var company=business?(' at '+business):'';
+  var reference=context?(' Regarding your last message: "'+context+'"'):' I wanted to check whether you had a chance to think about our last conversation.';
+  var message='';
+  if(tone==='friendly'){
+    message='Hi '+name+', hope you are doing well.'+reference+' No rush at all — happy to answer any questions or adjust the plan to fit'+company+'. Would a short call this week help?';
+  }else if(tone==='formal'){
+    message='Dear '+name+', I hope you are well.'+reference+' I would be pleased to discuss the next steps at your convenience and answer any questions you may have. Please let me know a suitable time.';
+  }else if(tone==='short'){
+    message='Hi '+name+', just following up.'+reference+' Happy to help if you would like to move forward.';
+  }else{
+    message='Hello '+name+', I hope you are well. I am following up politely'+company+'.'+reference+' Please let me know if you would like more detail, a revised estimate, or a brief call. Thank you for your time.';
+  }
+  document.getElementById('output').textContent=message;
+});
+document.getElementById('copy').addEventListener('click',function(){
+  var text=document.getElementById('output').textContent;
+  if(navigator.clipboard){navigator.clipboard.writeText(text);}
+});
+</script>
+</body>
+</html>
